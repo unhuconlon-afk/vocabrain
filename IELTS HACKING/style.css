@@ -1,0 +1,274 @@
+:root {
+    --bg-color: #121212;
+    --primary-text-color: #e0e0e0;
+    --secondary-text-color: #b3b3b3;
+    --danger-color: #cf6679;
+    --success-color: #66bb6a;
+    --surface-color: #1e1e1e;
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--primary-text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.game-container {
+    width: 80vw;
+    max-width: 800px;
+    height: 90vh;
+    background-color: var(--surface-color);
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 25px;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid #333;
+    user-select: none;
+}
+
+.game-header h1 {
+    font-size: 1.5em;
+}
+
+.stats {
+    display: flex;
+    gap: 20px;
+    font-size: 1.2em;
+}
+
+#score, #lives {
+    font-weight: bold;
+}
+
+#score-value {
+    color: var(--success-color);
+}
+
+#lives-value {
+    color: var(--danger-color);
+}
+
+.game-area {
+    flex-grow: 1;
+    position: relative;
+}
+
+.falling-word {
+    position: absolute;
+    color: var(--primary-text-color);
+    background-color: #2a2a2e;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 1.3em;
+    user-select: none;
+    will-change: transform, opacity;
+    opacity: 1;
+    transform: scale(1);
+}
+
+.particle {
+    position: absolute;
+    background-color: var(--success-color);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    z-index: 10;
+    will-change: transform, opacity;
+}
+
+.danger-line {
+    position: absolute;
+    bottom: 60px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: #ff5572;
+    box-shadow: 
+        0 0 5px #ff5572,
+        0 0 10px #ff5572,
+        0 0 15px #ff5572,
+        0 0 20px var(--danger-color);
+    animation: pulse-laser 2.5s infinite linear;
+}
+
+@keyframes pulse-laser {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+
+.input-area {
+    padding: 15px;
+    border-top: 1px solid #333;
+}
+
+#word-input {
+    width: 100%;
+    padding: 12px;
+    font-size: 1.2em;
+    background-color: #252525;
+    color: var(--primary-text-color);
+    border: 2px solid #555;
+    border-radius: 5px;
+    outline: none;
+    text-align: center;
+    transition: border-color 0.2s;
+}
+
+#word-input.shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+#word-input:focus {
+    border-color: var(--success-color);
+}
+
+.modal {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    z-index: 100;
+    visibility: hidden;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: visibility 0s 0.3s, opacity 0.3s, transform 0.3s;
+}
+
+.modal.visible {
+    visibility: visible;
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.modal h2 {
+    font-size: 3.5em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px currentColor;
+}
+
+.modal p {
+    font-size: 1.2em;
+    margin-bottom: 25px;
+}
+
+.modal button {
+    font-size: 1.2em;
+    padding: 10px 25px;
+    cursor: pointer;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    transition: all 0.2s ease;
+}
+
+#start-button, #restart-button, #play-game-button {
+    font-size: 1.5em;
+    font-weight: bold;
+    padding: 15px 35px;
+    background: linear-gradient(45deg, var(--success-color), #81c784);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+#start-button:hover, #restart-button:hover, #play-game-button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 7px 25px rgba(0,0,0,0.4);
+}
+
+.settings-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    width: 80%;
+    max-width: 400px;
+}
+
+
+.settings-form fieldset {
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.settings-form legend {
+    padding: 0 10px;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: var(--success-color);
+}
+
+.difficulty-options, .word-count-option, .hint-option {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.difficulty-options label {
+    cursor: pointer;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+}
+
+.difficulty-options input[type="radio"] {
+    display: none;
+}
+
+.difficulty-options input[type="radio"]:checked + label {
+    background-color: var(--success-color);
+    color: #121212;
+    font-weight: bold;
+}
+
+.word-count-option label, .hint-option label {
+    font-size: 1.1em;
+}
+
+.hint-option label {
+    cursor: pointer;
+}
+
+#max-words-select {
+    background-color: #333;
+    color: var(--primary-text-color);
+    border: 1px solid #555;
+    border-radius: 5px;
+    padding: 5px;
+    font-size: 1em;
+}

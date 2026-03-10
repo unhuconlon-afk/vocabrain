@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luyện Từ Vựng Tiếng Anh</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <audio id="sfx-correct" src="C:\Users\ADMIN\Desktop\englishword\assets\sound\correct-356013.mp3" preload="auto"></audio>
+    <audio id="sfx-wrong" src="C:\Users\ADMIN\Desktop\englishword\assets\sound\wrong-47985.mp3" preload="auto"></audio>
+    <audio id="sfx-gameover" src="C:\Users\ADMIN\Desktop\englishword\assets\sound\game-over-417465.mp3" preload="auto"></audio>
+
+    <div class="game-container">
+        <header class="game-header" style="visibility: hidden;">
+            <h1>Gõ Từ Đúng</h1>
+            <div class="stats">
+                <div id="score">Điểm: <span id="score-value">0</span></div>
+                <div id="lives">Mạng: <span id="lives-value">3</span></div>
+            </div>
+        </header>
+
+        <main id="game-area" class="game-area">
+            <div class="danger-line"></div>
+        </main>
+
+        <footer class="input-area" style="visibility: hidden;">
+            <input type="text" id="word-input" placeholder="Gõ từ tiếng Anh..." autocomplete="off" disabled>
+        </footer>
+        
+        <div id="start-screen-modal" class="modal visible">
+            <h2>WORD HACKING</h2>
+            <p>Lets go!!</p>
+            <button id="play-game-button">PLAY</button>
+        </div>
+
+        <div id="settings-modal" class="modal">
+            <h2>Cài Đặt Game</h2>
+            <form class="settings-form">
+                <fieldset>
+                    <legend>Độ Khó</legend>
+                    <div class="difficulty-options">
+                        <input type="radio" id="diff-easy" name="difficulty" value="easy">
+                        <label for="diff-easy">Dễ</label>
+                        
+                        <input type="radio" id="diff-medium" name="difficulty" value="medium" checked>
+                        <label for="diff-medium">Vừa</label>
+                        
+                        <input type="radio" id="diff-hard" name="difficulty" value="hard">
+                        <label for="diff-hard">Khó</label>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Số Lượng Từ</legend>
+                    <div class="word-count-option">
+                        <label for="max-words-select">Số từ rơi cùng lúc:</label>
+                        <select id="max-words-select">
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5" selected>5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                        </select>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Gợi ý</legend>
+                    <div class="hint-option">
+                        <input type="checkbox" id="hint-enabled-checkbox">
+                        <label for="hint-enabled-checkbox">Hiện từ trong ô nhập</label>
+                    </div>
+                </fieldset>
+            </form>
+            <p>Điểm cao nhất: <span id="start-high-score">0</span></p>
+            <button id="start-button">Bắt Đầu</button>
+        </div>
+
+        <div id="game-over-modal" class="modal">
+            <h2 style="color: var(--danger-color);">Game Over</h2>
+            <p>Điểm cuối cùng của bạn: <span id="final-score">0</span></p>
+            <p>Điểm cao nhất: <span id="game-over-high-score">0</span></p>
+            <button id="restart-button">Chơi Lại</button>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
